@@ -1,0 +1,11 @@
+{
+  "name": "My Closet — Personal Style Studio",
+  "short_name": "My Closet",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffdfb",
+  "theme_color": "#f7e9e8",
+  "description": "Your Pinterest-inspired digital wardrobe and outfit planner.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

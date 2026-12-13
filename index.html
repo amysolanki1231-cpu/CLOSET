@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7e9e8">
+  <meta name="description" content="Your personal Pinterest-inspired digital wardrobe and outfit planner.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>My Closet — Your Personal Style Studio</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL STYLE STUDIO</p>
+        <h1>my closet<span> ✿</span></h1>
+      </div>
+      <button class="icon-btn" id="backupBtn" aria-label="Backup wardrobe" title="Backup wardrobe">↥</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE STYLE MAGIC</p>
+          <h2>Get dressed.<br><em>Feel lovely.</em></h2>
+          <p>Your clothes, curated your way.</p>
+          <button class="primary-btn" data-tab="closet">Explore my closet <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="hero-card card-one">♡</div>
+          <div class="hero-card card-two">✿</div><div class="hero-ribbon">STYLE<br>DIARY</div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">衣</span><strong id="itemCount">0</strong><small>closet pieces</small></article>
+        <article class="stat-card"><span class="stat-icon">♡</span><strong id="lookCount">0</strong><small>saved looks</small></article>
+        <article class="stat-card"><span class="stat-icon">✧</span><strong id="plannedCount">0</strong><small>planned days</small></article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">YOUR DAILY INSPIRATION</p><h2>Today's mood</h2></div><span class="tiny-flower">✿</span></div>
+        <div class="mood-card">
+          <div><span class="pill">THE STYLE EDIT</span><h3 id="dailyMood">A fresh start looks good on you.</h3><p id="dailyTip">Add a few wardrobe pieces and let your outfit ideas bloom.</p></div>
+          <button class="round-arrow" data-tab="stylist" aria-label="Open stylist">↗</button>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Make it a look</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-tab="closet"><span>＋</span><b>Add clothes</b><small>Build your digital wardrobe</small></button>
+          <button class="quick-card" data-tab="stylist"><span>✧</span><b>Style me</b><small>Find a new combination</small></button>
+          <button class="quick-card" data-tab="planner"><span>▦</span><b>Plan my week</b><small>Outfits for every day</small></button>
+          <button class="quick-card" data-tab="tryon"><span>♡</span><b>Look preview</b><small>See your outfit together</small></button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-tab="closet"><span>▤</span><small>Closet</small></button>
+      <button class="nav-item" data-tab="stylist"><span>✧</span><small>Stylist</small></button>
+      <button class="nav-item" data-tab="planner"><span>▦</span><small>Planner</small></button>
+      <button class="nav-item" data-tab="saved"><span>♡</span><small>Saved</small></button>
+    </nav>
+  </div>
+
+  <dialog id="itemDialog" class="modal">
+    <form id="itemForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">ADD TO YOUR COLLECTION</p><h2 id="itemDialogTitle">A new favourite</h2></div><button type="button" class="close-btn" data-close="itemDialog">×</button></div>
+      <label class="photo-picker" for="itemPhoto"><span id="photoPreview">＋</span><b>Add a clothing photo</b><small>Choose from your iPhone or take a picture</small></label>
+      <input id="itemPhoto" type="file" accept="image/*" capture="environment" required>
+      <div class="form-grid">
+        <label>Item name<input id="itemName" required maxlength="60" placeholder="e.g. White linen shirt"></label>
+        <label>Category<select id="itemCategory" required>
+          <option value="Tops">Tops</option><option value="Shirts">Shirts</option><option value="T-shirts">T-shirts</option><option value="Jeans">Jeans</option><option value="Trousers">Trousers</option><option value="Skirts">Skirts</option><option value="Dresses">Dresses</option><option value="Kurtis">Kurtis</option><option value="Sarees">Sarees</option><option value="Jackets">Jackets</option><option value="Shoes">Shoes</option><option value="Bags">Bags</option><option value="Accessories">Accessories</option>
+        </select></label>
+        <label>Colour<input id="itemColor" placeholder="e.g. Black"></label>
+        <label>Occasion<select id="itemOccasion"><option>Everyday</option><option>Office</option><option>Casual</option><option>Party</option><option>Ethnic</option><option>Formal</option><option>Vacation</option></select></label>
+        <label>Season<select id="itemSeason"><option>All seasons</option><option>Summer</option><option>Monsoon</option><option>Winter</option></select></label>
+        <label>Notes<input id="itemNotes" placeholder="Fit, fabric, styling notes"></label>
+      </div>
+      <button class="primary-btn full" type="submit">Save to my closet ✿</button>
+    </form>
+  </dialog>
+
+  <dialog id="outfitDialog" class="modal">
+    <form id="outfitForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">SAVE YOUR STYLE</p><h2>Save this outfit</h2></div><button type="button" class="close-btn" data-close="outfitDialog">×</button></div>
+      <label>Outfit name<input id="outfitName" placeholder="e.g. Monday meeting look" required></label>
+      <label>Occasion<select id="outfitOccasion"><option>Office</option><option>Casual</option><option>Party</option><option>Ethnic</option><option>Everyday</option><option>Vacation</option></select></label>
+      <button class="primary-btn full" type="submit">Save outfit ♡</button>
+    </form>
+  </dialog>
+
+  <input id="importFile" type="file" accept="application/json" hidden>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
